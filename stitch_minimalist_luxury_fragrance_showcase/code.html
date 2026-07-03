@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AURUM - Minimalist Luxury Fragrance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700;6..96,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0e0e0e",
+                        "outline": "#99907c",
+                        "surface-tint": "#e9c349",
+                        "on-secondary-fixed-variant": "#454744",
+                        "primary-container": "#d4af37",
+                        "outline-variant": "#4d4635",
+                        "on-secondary": "#2f312e",
+                        "surface-container": "#20201f",
+                        "surface-container-low": "#1c1b1b",
+                        "on-surface-variant": "#d0c5af",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-container": "#464545",
+                        "on-secondary-container": "#b8b9b4",
+                        "primary-fixed": "#ffe088",
+                        "error-container": "#93000a",
+                        "surface": "#131313",
+                        "secondary-fixed": "#e3e3de",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "secondary-container": "#484a46",
+                        "tertiary-fixed-dim": "#c9c6c5",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "on-primary": "#3c2f00",
+                        "on-primary-fixed-variant": "#574500",
+                        "secondary": "#c6c7c2",
+                        "on-tertiary": "#313030",
+                        "background": "#131313",
+                        "tertiary": "#d0cecd",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#e9c349",
+                        "surface-bright": "#393939",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-primary-container": "#554300",
+                        "on-primary-fixed": "#241a00",
+                        "surface-container-highest": "#353535",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "surface-dim": "#131313",
+                        "surface-variant": "#353535",
+                        "inverse-primary": "#735c00",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-on-surface": "#313030",
+                        "tertiary-container": "#b5b2b2",
+                        "on-secondary-fixed": "#1a1c19",
+                        "inverse-surface": "#e5e2e1",
+                        "primary": "#f2ca50",
+                        "on-surface": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "section-gap": "160px",
+                        "gutter": "32px",
+                        "unit": "8px",
+                        "margin-desktop": "80px",
+                        "margin-mobile": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Bodoni Moda", "serif"],
+                        "body-lg": ["DM Sans", "sans-serif"],
+                        "headline-lg-mobile": ["Bodoni Moda", "serif"],
+                        "label-caps": ["DM Sans", "sans-serif"],
+                        "display-lg": ["Bodoni Moda", "serif"],
+                        "headline-lg": ["Bodoni Moda", "serif"],
+                        "body-md": ["DM Sans", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "32px", "letterSpacing": "0.03em", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.2em", "fontWeight": "500" }],
+                        "display-lg": ["80px", { "lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "28px", "letterSpacing": "0.02em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        html { scroll-behavior: smooth; }
+        .hairline-border { border: 0.5px solid rgba(229, 226, 225, 0.15); }
+        .hover-gold-border:hover { border-color: #f2ca50; }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased overflow-x-hidden selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-transparent transition-all duration-500 ease-in-out no-border">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-8 max-w-container-max mx-auto">
+<div class="hidden md:flex space-x-gutter">
+<a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="#story">The Story</a>
+<a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="#notes">Notes</a>
+<a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="#shop">Shop</a>
+<a class="font-label-caps text-label-caps text-on-surface/70 hover:text-primary transition-colors duration-300" href="#atelier">Atelier</a>
+</div>
+<a class="font-headline-md text-headline-md tracking-[0.2em] text-primary uppercase mx-auto md:mx-0 absolute left-1/2 -translate-x-1/2" href="#">AURUM</a>
+<div class="flex items-center space-x-gutter ml-auto md:ml-0">
+<button aria-label="Shopping Bag" class="text-on-surface hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_bag</span>
+</button>
+<button class="md:hidden text-on-surface hover:text-primary transition-colors duration-300">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="AURUM Fragrance Bottle" class="w-full h-full object-cover opacity-90 object-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9MQixB8IxRxU-Y-IC-Dsd0aD_Mgsv-1CmrO962TvzqjiTpArpCIx6Ki7d0FC-p2fFXKBLq4-r-puE1hRE9lVBATgfYSZkku1oHtRRDwnorCEF6b7YA-LtHtg_8ILK4xL8HCT7GCbh3yWC9Ttdg5QsXECXW4Ch5vHJEXA9v7iUjSb5L_RiqQm1jeVloyfrAoYPHNuIOBVJw5SN-dXWEi_s2CprCOWvSpnF0aBtyGeO7c8o-K6zm5ApOdVCf6T-JwwI3vUNVBRanIAq"/>
+<!-- Overlay to ensure text readability if needed, though minimalist approach prefers less -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+</div>
+<div class="z-10 text-center flex flex-col items-center justify-center h-full pt-32">
+<h1 class="font-display-lg text-display-lg text-primary uppercase tracking-widest fade-in-up">AURUM</h1>
+</div>
+<a class="absolute bottom-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center space-y-4 group opacity-70 hover:opacity-100 transition-opacity duration-300 fade-in-up" href="#story" style="transition-delay: 0.3s;">
+<span class="font-label-caps text-label-caps text-on-surface tracking-[0.3em] uppercase">Discover</span>
+<div class="w-[1px] h-16 bg-on-surface group-hover:bg-primary transition-colors duration-300 overflow-hidden relative">
+<div class="absolute top-0 left-0 w-full h-full bg-primary transform -translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-in-out"></div>
+</div>
+</a>
+</section>
+<!-- The Scent Story -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-background text-center flex flex-col items-center justify-center min-h-screen" id="story">
+<div class="max-w-3xl mx-auto space-y-12">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary fade-in-up">The Essence of the Void</h2>
+<div class="w-12 h-[1px] bg-primary mx-auto fade-in-up" style="transition-delay: 0.1s;"></div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed fade-in-up" style="transition-delay: 0.2s;">
+                    Born from the profound silence of untouched landscapes, AURUM is an olfactory study in negative space. It does not shout; it lingers. A masterful blend that speaks to the quiet confidence of those who understand that true luxury lies in restraint. Crafted with obsessive precision in our Parisian atelier, each drop is a testament to the art of subtraction.
+                </p>
+<div class="pt-8 fade-in-up" style="transition-delay: 0.3s;">
+<button class="px-10 py-4 hairline-border hover-gold-border font-label-caps text-label-caps text-on-surface hover:text-primary transition-all duration-300 uppercase tracking-widest bg-transparent">
+                        Read the Journal
+                    </button>
+</div>
+</div>
+</section>
+<!-- Notes Layered Graphic -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-surface-container-lowest relative overflow-hidden" id="notes">
+<div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center min-h-[80vh]">
+<div class="order-2 lg:order-1 flex justify-center lg:justify-end relative fade-in-up">
+<!-- Abstract representation of layered notes -->
+<div class="relative w-full max-w-md aspect-square flex items-center justify-center">
+<div class="absolute w-3/4 h-3/4 border border-outline/30 rounded-full animate-[spin_60s_linear_infinite]"></div>
+<div class="absolute w-1/2 h-1/2 border border-primary/40 rounded-full animate-[spin_40s_linear_infinite_reverse]"></div>
+<div class="absolute w-1/4 h-1/4 border border-on-surface/20 rounded-full"></div>
+<!-- Imagery placeholders integrated as abstract elements -->
+<div class="absolute inset-0 opacity-20 mix-blend-screen" data-alt="A highly abstract, ethereal macro photograph of golden mist swirling over dark polished stone. The lighting is dramatic, high-contrast, creating an intense, mysterious luxury aesthetic reminiscent of fine fragrance ingredients blending in a void." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBvjT99ZTbE_CHwJOc0Jb-hvFl_vlc7xmIHeNVTjEhrtS9aBDN5LN_-MyFaJPnxCrXF34gHqQhinl5EaEKvWvM5b3YWOnq_ULZephjpKbp25H4uuXeq9wjNywXSYs0AW9hACkIb6QWAd-4GXsigv3k1xN32-SOKphGXGmj3iP_JT8_Cix-GZi-W3PoU2f9rBPDBESry1L497HScf-EgPta0Xz9TjzIsVeC3q78ZVvIYBkzwTbQMVYTthMGjkN_5UXTo06VzOi3fPtG8'); background-size: cover; background-position: center;"></div>
+</div>
+</div>
+<div class="order-1 lg:order-2 space-y-16 lg:pl-20 fade-in-up" style="transition-delay: 0.2s;">
+<div>
+<h3 class="font-label-caps text-label-caps text-primary tracking-widest uppercase mb-4">Top Notes</h3>
+<p class="font-headline-md text-headline-md text-on-surface">Bergamot, Pink Pepper</p>
+<div class="w-full h-[1px] bg-gradient-to-r from-outline/20 to-transparent mt-4"></div>
+</div>
+<div>
+<h3 class="font-label-caps text-label-caps text-primary tracking-widest uppercase mb-4">Heart Notes</h3>
+<p class="font-headline-md text-headline-md text-on-surface">Damask Rose, Jasmine</p>
+<div class="w-full h-[1px] bg-gradient-to-r from-outline/20 to-transparent mt-4"></div>
+</div>
+<div>
+<h3 class="font-label-caps text-label-caps text-primary tracking-widest uppercase mb-4">Base Notes</h3>
+<p class="font-headline-md text-headline-md text-on-surface">Sandalwood, Amber, Musk</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Shop the Collection -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-background" id="shop">
+<div class="max-w-container-max mx-auto text-center mb-20 fade-in-up">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">The Collection</h2>
+<a class="font-label-caps text-label-caps text-primary uppercase tracking-widest hover:opacity-70 transition-opacity" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16 max-w-container-max mx-auto">
+<!-- Product 1 -->
+<div class="group flex flex-col items-center text-center fade-in-up" style="transition-delay: 0.1s;">
+<div class="w-full aspect-[3/4] mb-8 relative overflow-hidden bg-surface-container flex items-center justify-center">
+<img class="w-3/4 h-3/4 object-contain transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist, high-end product photograph of a sleek, heavy glass perfume bottle with a golden cap, resting on a dark, reflective marble surface. Cinematic studio lighting highlights the golden liquid inside, creating a sense of pure luxury and exclusivity against a completely black background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1zYg8oloAHm7u9oU8lLHYZAG5jNKXHfLMoZCWnDAMI8JV-DRd0uFt-q2FzFvUhmz71xgRj6eJ06LliHO9FHujMOsM9FvhE6svUiRAGtnS_Sqq5PvrJ01ohUGC0_CdoCb5NU0lnyw7xLkXLio5cmwRABXd1gJ19GrR15fiHxOwYOax5wGPYhRnjJDp1H799PiTaAr4_yzZ7KBuBTY_BJpA2h9JZEfYjpypy2vLDjYb8nMQ_TWVXVcYS4q-fUAkYdPse0wOdpmsbB3_"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">AURUM Signature</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">100ml Parfum</p>
+<button class="px-8 py-3 hairline-border hover-gold-border font-label-caps text-label-caps text-on-surface hover:text-primary transition-all duration-300 uppercase tracking-widest bg-transparent">
+                        Add to Bag - $280
+                    </button>
+</div>
+<!-- Product 2 -->
+<div class="group flex flex-col items-center text-center fade-in-up" style="transition-delay: 0.2s;">
+<div class="w-full aspect-[3/4] mb-8 relative overflow-hidden bg-surface-container flex items-center justify-center">
+<img class="w-3/4 h-3/4 object-contain transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist, high-end product photograph of a sleek, heavy glass perfume bottle, smaller travel size, with a golden cap, resting on a dark, reflective marble surface. Cinematic studio lighting highlights the golden liquid inside, creating a sense of pure luxury and exclusivity against a completely black background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_SG5C9Z1xrHNeCyPY_5_2OMUBw4xjyZyFA3XgVA46jYN9nzZJm2sB_i35pEIZoA7yEcyBW2zeOp_Ufqopthi3vI7fQI0VMXGSF1LX7rgpoLJMEq-EXhw-_xzGJAsA4vPgQab2mPqQ2MXic_V4dNPn67PV7m6Afzvf_OOrgdVVMKvS7wUHOoAAr4cnjO5yWJTo78YX0jJb0I0xy6s4ME7LETtd-TstWsXdp0ggssjPj7BlpH359mlE6bniHv8LMoGDX4R_UUOiGT-q"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">AURUM Travel</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">30ml Parfum</p>
+<button class="px-8 py-3 hairline-border hover-gold-border font-label-caps text-label-caps text-on-surface hover:text-primary transition-all duration-300 uppercase tracking-widest bg-transparent">
+                        Add to Bag - $110
+                    </button>
+</div>
+<!-- Product 3 -->
+<div class="group flex flex-col items-center text-center fade-in-up" style="transition-delay: 0.3s;">
+<div class="w-full aspect-[3/4] mb-8 relative overflow-hidden bg-surface-container flex items-center justify-center">
+<img class="w-3/4 h-3/4 object-contain transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist, high-end product photograph of a sleek, heavy black glass candle jar with elegant gold typography, resting on a dark, reflective marble surface. Cinematic studio lighting highlights the gold accents, creating a sense of pure luxury and exclusivity against a completely black background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOgecQFmwM-PGV3X_c9Unc2CU33EnHImElwUi0Mv_E1ZsQTnKmqXgIK4g-HzaRJMqPAFury6HF7e0U5KP6QS35qmVV5waKRmIzKojigqdEdMvpMP9I_9FhK3wXE9D_8X4Svfo19TJoUvIqmKnH-c46P71RkfyH8k7Pcki330XkI8ijLunRY1Ug60VZBY8BMCiC-WC6BlRMow0Vetr_EPXe2-WB0eKMdbDoVot3ELKkU9aQoNDY5KKDU69EjwY-6JY_q_Vnjb0FFviq"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">AURUM Bougie</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Scented Candle</p>
+<button class="px-8 py-3 hairline-border hover-gold-border font-label-caps text-label-caps text-on-surface hover:text-primary transition-all duration-300 uppercase tracking-widest bg-transparent">
+                        Add to Bag - $95
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-20 px-margin-mobile md:px-margin-desktop bg-background border-t border-outline-variant/10 text-center flex flex-col items-center space-y-12 max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md text-primary uppercase tracking-[0.2em]" href="#">AURUM</a>
+<div class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Sustainability</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Contact</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Press</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Shipping</a>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-8 opacity-60">© 2024 AURUM FRAGRANCE. ALL RIGHTS RESERVED.</p>
+</footer>
+<script>
+        // Intersection Observer for scroll animations
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Header scroll effect
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('bg-background/80', 'backdrop-blur-md', 'border-b', 'border-outline-variant/10');
+                    header.classList.remove('bg-transparent', 'no-border');
+                } else {
+                    header.classList.remove('bg-background/80', 'backdrop-blur-md', 'border-b', 'border-outline-variant/10');
+                    header.classList.add('bg-transparent', 'no-border');
+                }
+            });
+        });
+    </script>
+</body></html>
